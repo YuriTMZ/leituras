@@ -14,6 +14,7 @@ h1,h2,h3,p{margin:0;overflow-wrap:anywhere}h1{font-size:32px;line-height:1.05;le
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
 ::selection{background:var(--act);color:var(--onact)}:focus-visible{outline:3px solid var(--act);outline-offset:2px}
 .wrap{max-width:1000px;margin:auto;padding-inline:18px}.soft{color:var(--soft)}[hidden]{display:none!important}
+label>input:not([type=file]),label>select,label>textarea{margin-top:6px}
 .b{min-height:46px;padding:8px 16px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:600}
 .b:hover{border-color:var(--act)}.b:active{translate:0 1px}.b.p{background:var(--act);color:var(--onact);border-color:var(--act)}.b.bad{color:var(--bad)}
 label{display:block;font-weight:600}input,select,textarea{width:100%;min-height:46px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:400;caret-color:var(--act)}
@@ -1278,7 +1279,7 @@ function drawNow() {
   if (!ready) return; $('now').classList.toggle('has', !!b);
   if (!b) {
     const next = list('books').filter(x => x.status === 'quero');
-    $('now').innerHTML = `<div class="empty"><h2>${list('books').length ? 'Nenhum livro em andamento' : 'Sua estante está vazia'}</h2><p class="soft">${next.length ? 'Escolha um da sua lista para começar.' : 'Adicione um livro com o total de páginas. A lombada vai se pintando conforme você lê.'}</p>${next.length ? '<button class="b p" data-a="queue">Ver o que quero ler</button>' : '<button class="b p" data-a="new">Adicionar livro</button>'}</div>${list('sessions').length ? weekHTML() : ''}`;
+    $('now').innerHTML = `<div class="empty"><h2>${list('books').length ? 'Nenhum livro em andamento' : 'Sua estante está vazia'}</h2><p class="soft">${next.length ? 'Escolha um da sua lista para começar.' : 'Busque pelo título e a capa aparece aqui. Depois é só registrar as páginas que você leu.'}</p>${next.length ? '<button class="b p" data-a="queue">Ver o que quero ler</button>' : '<button class="b p" data-a="new">Adicionar livro</button>'}</div>${list('sessions').length ? weekHTML() : ''}`;
     return;
   }
   $('now').innerHTML = `<div class="now"><div class="hero"><button class="cv" data-open="${esc(b.id)}" aria-label="Ver detalhes" style="background:none">${cover(b)}</button><div><h2>${esc(b.title)}</h2>${b.author ? `<p class="soft">${esc(b.author)}</p>` : ''}
