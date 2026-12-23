@@ -13,4 +13,4 @@ Os livros e as anotações ficam só no aparelho e nunca são enviados para este
 
 Capas e dados: Apple Books, Open Library e BrasilAPI.
 
-O livro que abre usa o efeito Peel, da [Canvas UI](https://github.com/DavidHDev/canvas-ui), adaptado (MIT + Commons Clause, licença no código).
+O livro que abre e a lente do marcador usam os efeitos Peel e Glass, da [Canvas UI](https://github.com/DavidHDev/canvas-ui), adaptados (MIT + Commons Clause, licença no código).
