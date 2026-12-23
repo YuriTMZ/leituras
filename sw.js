@@ -1,5 +1,5 @@
 // Abre o app sem internet e guarda as capas ja vistas. Mude V ao publicar uma versao nova.
-const V = 'leituras-5', COVERS = 'capas-2', SHELL = ['./', 'manifest.webmanifest', 'icon-192.png'];
+const V = 'leituras-6', COVERS = 'capas-2', SHELL = ['./', 'manifest.webmanifest', 'icon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => (k.startsWith('leituras-') && k !== V) || k === 'capas-1').map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
