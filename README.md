@@ -12,3 +12,5 @@ App para organizar livros: progresso por página, metas, anotações e capas rea
 Os livros e as anotações ficam só no aparelho e nunca são enviados para este repositório. Em **Metas**, use **Salvar cópia** para guardar um backup.
 
 Capas e dados: Apple Books, Open Library e BrasilAPI.
+
+O livro que abre usa o efeito Peel, da [Canvas UI](https://github.com/DavidHDev/canvas-ui), adaptado (MIT + Commons Clause, licença no código).
