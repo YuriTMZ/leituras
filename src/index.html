@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Minhas leituras</title>
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1d2126">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Leituras">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400..500&display=swap">
+<style>/*@css base*/</style></head><body>
+
+<main id="app">
+<section id="v-lendo">
+<style>/*@css lendo*/</style>
+<div class="wrap top"><h1 class="vh">Lendo</h1><button id="lv" data-go="main"></button><button class="t" data-a="new">+ Livro</button></div>
+<div id="stage" hidden></div>
+<div class="wrap" id="now"><p class="empty soft">Abrindo sua estante…</p></div>
+<div id="copy" hidden><p></p><div class="links"><button class="t" data-later="1">Depois</button><button class="b p" data-a="backup">Salvar cópia</button></div></div>
+<div class="paper ficha" id="ficha" hidden><div class="wrap" id="ficha-in"></div></div>
+</section>
+
+<section id="v-plano" hidden>
+<div class="wrap"><div class="top"><h1>Planner</h1><button class="t" data-a="plan">Planejar livro</button></div>
+<div class="wkh"><button class="ic" data-wk="-1" aria-label="Semana anterior"><svg viewBox="0 0 24 24"><path d="M14.500 6l-6 6 6 6"/></svg></button><p id="wk-t" aria-live="polite"></p><button class="t" id="wk-now" hidden>Hoje</button><button class="ic" data-wk="1" aria-label="Próxima semana"><svg viewBox="0 0 24 24"><path d="M9.500 6l6 6-6 6"/></svg></button></div>
+<div id="week" role="group" aria-label="Dias da semana"></div>
+<div class="card" id="pday"><div id="pd-top"><h2 id="pd-h"></h2><p class="soft" id="pd-s"></p></div><div id="pd"></div>
+<form id="f-task"><input id="k-t" maxlength="140" placeholder="Nova tarefa para este dia" aria-label="Nova tarefa para este dia" autocomplete="off" enterkeyhint="done"><button class="ic" aria-label="Adicionar tarefa"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></form></div>
+<div id="plans"></div></div>
+</section>
+
+<section id="v-estante" hidden>
+<style>/*@css estante*/</style>
+<div class="wrap"><div class="top"><h1>Estante</h1><button class="t" data-a="new">Adicionar livro</button></div>
+<div class="find"><label><span class="vh">Buscar na estante</span><input id="q" type="search" placeholder="Buscar" autocomplete="off"></label><label><span class="vh">Ordenar por</span><select id="sort"><option value="rec">Recentes</option><option value="tit">Título</option><option value="due">Prazo</option><option value="pag">Mais curtos</option></select></label></div>
+<div class="chips" id="chips" role="group" aria-label="Situação"></div></div><div class="wrap" style="padding-inline:0" id="list"></div>
+</section>
+
+<section id="v-notas" hidden>
+<style>/*@css notas*/</style>
+<div class="paper full"><div class="wrap"><div class="top"><h1>Anotações</h1><button class="t" data-a="note">Anotar trecho</button></div>
+<div class="find" style="grid-template-columns:1fr 1fr"><label><span class="vh">Buscar nas anotações</span><input id="nq" type="search" placeholder="Buscar" autocomplete="off"></label><label><span class="vh">Livro</span><select id="nb"></select></label></div><div id="notes"></div></div></div>
+</section>
+
+<section id="v-metas" hidden>
+<style>/*@css jornada*/</style>
+<div class="full"><div class="wrap"><div class="top"><h1>Jornada</h1><div class="tr"><button class="ic" id="tema"><svg viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button><button class="ic" id="som"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="offx" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></div></div><div class="chips" id="jseg" role="group" aria-label="Parte da jornada"><button data-seg="main">Jogo</button><button data-seg="ach">Conquistas</button><button data-seg="pri">Prêmios</button><button data-seg="num">Números</button></div><div id="j-main"></div><div id="j-ach" hidden></div><div id="j-pri" hidden></div><div id="j-num" hidden><div id="metas"></div>
+<form class="blk" id="goals"><h2>Ajustar metas</h2><div class="two"><label for="gd">Páginas por dia<input id="gd" type="number" inputmode="numeric" min="1" max="2000" required></label><label for="gy">Livros no ano<input id="gy" type="number" inputmode="numeric" min="1" max="500" required></label></div><button class="b">Salvar metas</button></form>
+<div class="blk" id="inst" hidden><h2>App na tela inicial</h2><p class="soft" id="inst-t" style="margin-block:4px 12px">Abra as leituras com um toque, em tela cheia.</p><button class="b" id="inst-b">Instalar app</button></div>
+<div class="blk"><h2>Cópia de segurança</h2><p class="soft" style="margin-top:4px;max-width:56ch">Seus livros ficam guardados só neste aparelho. Salve uma cópia de vez em quando, ou para levar a estante a outro celular.</p><p id="copy-at" style="margin-top:8px"></p><div class="links"><button class="t" data-a="backup">Salvar cópia</button><label class="t file">Restaurar cópia<input id="imp" type="file" accept=".json,application/json"></label></div></div></div></div></div>
+</section>
+</main>
+
+<style>/*@css janelas*/</style>
+<nav aria-label="Seções"><div><i class="pill"></i><button data-t="lendo">Lendo</button><button data-t="plano">Planner</button><button data-t="estante">Estante</button><button data-t="notas">Notas</button><button data-t="metas">Jornada</button></div></nav>
+<div id="toast" role="status" hidden><span></span><button></button></div>
+
+<dialog id="d-book" aria-labelledby="bt"><form id="f-book" novalidate>
+<header><h2 id="bt">Novo livro</h2><button type="button" class="t" data-a="close">Fechar</button></header>
+<div id="srch" class="fields"><div class="ask"><label for="s-q">Título, autor ou ISBN<input id="s-q" type="search" maxlength="150" autocomplete="off" enterkeyhint="search"></label><button type="button" class="b" data-a="search">Buscar</button></div><div id="s-out" class="res" aria-live="polite"></div><div><button type="button" class="t" data-a="manual">Preencher à mão</button></div></div>
+<div id="b-fields" class="fields"><div class="capa"><div id="b-cover"></div><div class="acts" id="b-acts"><button type="button" class="t" data-a="covers">Buscar capas</button><label class="t file">Usar minha foto<input id="b-file" type="file" accept="image/*"></label><button type="button" class="t" data-a="nocover" id="b-nocover">Remover capa</button></div></div><div id="b-strip" class="strip" role="group" aria-label="Capas encontradas" hidden></div><p class="soft" id="b-cmsg" role="status"></p>
+<label>Título<input id="b-title" maxlength="200" autocomplete="off"></label>
+<label>Autor<input id="b-author" maxlength="120" autocomplete="off"></label>
+<div class="two"><label>Total de páginas<input id="b-pages" type="number" inputmode="numeric" min="1" max="20000"></label><label>Já li até a página<input id="b-page" type="number" inputmode="numeric" min="0"></label></div>
+<div class="two"><label>Situação<select id="b-status"><option value="quero">Quero ler</option><option value="lendo">Lendo</option><option value="lido">Lido</option><option value="parei">Parei</option></select></label><label>Terminar até<input id="b-due" type="date"></label></div>
+<label>Assunto<input id="b-subject" list="subs" maxlength="60" autocomplete="off"></label><datalist id="subs"></datalist><div id="cols" hidden></div>
+<fieldset class="rate" id="b-ratebox"><legend>Sua nota</legend><div class="rate" id="b-rate"></div></fieldset>
+<p class="err" id="b-err" role="alert" hidden></p>
+<div class="foot"><button class="b p">Salvar livro</button><button type="button" class="t bad" id="b-del">Excluir</button></div></div></form></dialog>
+
+<dialog id="d-det" aria-labelledby="dt"><div class="det" id="det"></div></dialog>
+
+<dialog id="d-note" aria-labelledby="nt"><form id="f-note" novalidate>
+<header><h2 id="nt">Nova anotação</h2><button type="button" class="t" data-a="close">Fechar</button></header>
+<div class="two" style="grid-template-columns:1fr 5em"><label>Livro<select id="n-book"></select></label><label>Página<input id="n-page" type="number" inputmode="numeric" min="1"></label></div>
+<label>Trecho ou ideia<textarea id="n-text" maxlength="5000"></textarea></label><p class="err" id="n-err" role="alert" hidden></p>
+<div class="foot"><button class="b p">Salvar anotação</button><button type="button" class="t bad" id="n-del">Excluir</button></div></form></dialog>
+
+<dialog id="d-plan" aria-labelledby="p-t"><form id="f-plan" novalidate>
+<header><h2 id="p-t">Novo plano</h2><button type="button" class="t" data-a="close">Fechar</button></header>
+<label>Livro<select id="p-book"></select></label>
+<div><p class="lb">Dias em que você lê</p><div id="p-days" role="group" aria-label="Dias em que você lê"></div></div>
+<div class="sg" role="group" aria-label="Como dividir"><button type="button" data-pm="date">Terminar até</button><button type="button" data-pm="pages">Páginas por dia</button></div>
+<div class="two"><label>Começar em<input id="p-start" type="date"></label><label id="p-l1">Terminar até<input id="p-until" type="date"></label><label id="p-l2">Páginas por dia<input id="p-per" type="number" inputmode="numeric" min="1"></label></div>
+<div id="p-pre" aria-live="polite"></div><p class="err" id="p-err" role="alert" hidden></p>
+<div class="foot"><button class="b p">Salvar plano</button><button type="button" class="t bad" id="p-del">Excluir</button></div></form></dialog>
+
+<dialog id="d-win" aria-labelledby="w-t"><div class="win"><div id="w-bits" aria-hidden="true"></div><div id="w-art"></div><h2 id="w-t"></h2><p id="w-p"></p><p id="w-s" class="soft"></p><div class="foot"><button class="t" id="w-go">Ver prêmios</button><button class="b p" id="w-ok" autofocus data-a="close">Continuar</button></div></div></dialog>
+
+<dialog id="fin" aria-labelledby="ft"><div class="in"><div id="fbook"></div><div><div id="fcard"><div class="stamp" id="fst">Lido<small></small></div><h2 id="ft"></h2><p id="fsub" class="soft"></p><div class="rate" id="f-rate" role="group" aria-label="Sua nota"></div><button class="b p" data-a="close">Guardar na estante</button></div></div></div></dialog>
+
+<style>/*@css suave*/</style>
+<script>/*@js vendor/gsap.js*/</script>
+<script>/*@js vendor/canvas-ui.js*/</script>
+<script>/*@js js/00-armazenamento.js*/</script>
+<script>/*@js app*/</script>
+<script>/*@js js/99-instalar.js*/</script>
+</body></html>
