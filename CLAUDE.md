@@ -43,3 +43,13 @@ Tudo fica no `localStorage` do aparelho; nada vai para um servidor. **Não quebr
 ## Gosto do dono
 
 Visual sofisticado, com suavidade e cara de jogo. Evitar aparência genérica de IA, excesso de quadrados e molduras em volta dos elementos. Textos curtos em português simples, sem travessão. Fontes: Literata (títulos e números) e Archivo (interface). A cor da tela vem da capa do livro.
+
+## Skills
+
+Em `.claude/skills/`: `impeccable` e `ui-ux-pro-max` (design) e `gsap` (animação). Origem e licenças em `.claude/skills/ORIGEM.md`. As regras deste arquivo valem acima das sugestões delas.
+
+A `canvas-ui-design` (efeitos Peel e Glass) não está aqui porque o autor não publicou uma licença. Para tê-la só no seu computador:
+
+```
+git clone https://github.com/cskwork/canvas-ui-skill ~/.claude/skills/canvas-ui-design
+```
